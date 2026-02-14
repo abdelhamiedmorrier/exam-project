@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مشروع الاختبارات الإلكترونية</title>
+<style>
+body{
+    font-family:'Arial', sans-serif;
+    direction:rtl;
+    text-align:center;
+    background:linear-gradient(to bottom,#cfe2f3,#f9f9f9);
+    margin:0;padding:0;
+}
+.header-container{
+    background:#004080;color:white;
+    padding:20px;
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    flex-wrap:wrap;
+    border-bottom:5px solid #ffcc00;
+}
+.header-container h1,h2,p{
+    margin:3px 0;
+}
+#loginDiv{
+    background:white;padding:20px;margin:20px auto;width:90%;max-width:500px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+select, input{
+    width:80%;padding:8px;margin:5px 0;font-size:16px;border-radius:5px;border:1px solid #ccc;
+}
+button{
+    padding:10px 20px;margin-top:10px;cursor:pointer;border:none;border-radius:5px;background:#4CAF50;color:white;font-size:16px;
+}
+button:hover{background:#45a049;}
+.hidden{display:none;}
+#timer{color:red;font-weight:bold;}
+.certificate{border:3px solid gold;padding:20px;margin-top:20px;background:#fff8dc;}
+#studentInfo{font-size:18px;margin:10px 0;font-weight:bold;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+table, th, td{border:1px solid #ccc;}
+th, td{padding:5px;text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- صفحة افتتاحية -->
+<div class="header-container">
+    <div style="text-align:right; width:30%; margin-right:5%;">
+        <h1 style="color:#ffdd00;">وزارة التربية والتعليم</h1>
+        <h2 style="color:#ffe066;">مديرية التربية والتعليم بالبحيرة</h2>
+        <h2 style="color:#ffdd99;">إدارة كوم حمادة التعليمية</h2>
+        <h2 style="color:#ffcc66;">مدرسة كفرزيادة الإعدادية</h2>
+    </div>
+
+    <div style="text-align:center; width:30%;">
+        <h1 style="color:#ff8800; font-size:32px; font-weight:bold; text-shadow: 2px 2px #000;">مشروع الاختبارات الإلكترونية</h1>
+    </div>
+
+    <div style="text-align:left; width:30%; margin-left:5%; display:flex; flex-direction:column; justify-content:center;">
+        <p style="color:#ff99cc; font-weight:bold; margin:3px 0; text-align:center;">إعداد الطالبتان:</p>
+        <p style="color:#ff66aa; margin:2px 0; text-align:center;">رنا عبدالحميد حمدى مرير</p>
+        <p style="color:#ff66aa; margin:2px 0; text-align:center;">روان عبدالحميد حمدى مرير</p>
+        <p style="color:#66ccff; font-weight:bold; margin:5px 0; text-align:center;">إشراف معلم خبير العلوم:</p>
+        <p style="color:#3399ff; margin:2px 0; text-align:center;">عبد الحميد حمدى مرير</p>
+        <p style="color:#ffcc66; font-weight:bold; margin:5px 0; text-align:center;">مديرة المدرسة:</p>
+        <p style="color:#ff9933; margin:2px 0; text-align:center;">إيمان الشخيبى</p>
+    </div>
+</div>
+
+<!-- تسجيل دخول الطالب -->
+<div id="loginDiv">
+<h3>تسجيل دخول الطالب</h3>
+<input type="text" id="studentID" placeholder="الرقم القومي (14 رقم)"><br>
+<input type="text" id="studentName" placeholder="اسم الطالب"><br>
+
+<!-- قائمة الصفوف -->
+<select id="studentClass">
+    <option value="">اختر الصف</option>
+    <option value="الأول">الأول</option>
+    <option value="الثاني">الثاني</option>
+    <option value="الثالث">الثالث</option>
+</select><br>
+
+<!-- قائمة الفصول -->
+<select id="studentSection">
+    <option value="">اختر الفصل</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+</select><br>
+
+<input type="password" id="studentPass" placeholder="كلمة السر (أول 5 أرقام من الرقم القومي)"><br>
+<button onclick="studentLogin()">دخول</button>
+<p id="loginMsg" style="color:red;"></p>
+</div>
+
+<div id="studentInfo" class="hidden"></div>
+
+<!-- الاختبار -->
+<div id="examDiv" class="hidden">
+<p id="counter"></p>
+<p id="timer"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<h3 id="result"></h3>
+</div>
+
+<hr>
+
+<!-- لوحة تحكم المعلم -->
+<div id="teacherDiv">
+<h3>لوحة تحكم المعلم</h3>
+<input type="password" id="teacherPass" placeholder="كلمة مرور المعلم">
+<button onclick="teacherLogin()">دخول</button>
+<div id="teacherPanel" class="hidden">
+<p>عدد الطلاب الذين أدوا الاختبار: <span id="studentsCount">0</span></p>
+<p>متوسط الدرجات: <span id="avgScore">0</span></p>
+<table id="studentsTable">
+<tr><th>الرقم القومي</th><th>الاسم</th><th>الصف</th><th>الفصل</th><th>الدرجة</th><th>مسموح بالإعادة</th><th>كلمة مرور جديدة</th></tr>
+</table>
+</div>
+</div>
+
+<script>
+// ======== الأسئلة التجريبية ========
+let questions = [
+{question:"عاصمة مصر هي؟",answers:["القاهرة","الإسكندرية","الأقصر"],correct:0},
+{question:"5 × 6 = ؟",answers:["25","30","35"],correct:1},
+{question:"أكبر كوكب؟",answers:["المريخ","المشتري","زحل"],correct:1},
+{question:"عدد أيام الأسبوع؟",answers:["5","6","7"],correct:2},
+{question:"مربع 4؟",answers:["8","12","16"],correct:2},
+{question:"لون السماء؟",answers:["أزرق","أحمر","أخضر"],correct:0},
+{question:"10 ÷ 2؟",answers:["3","5","8"],correct:1},
+{question:"أصغر عدد طبيعي؟",answers:["0","1","2"],correct:0},
+{question:"عاصمة السعودية؟",answers:["جدة","الرياض","مكة"],correct:1},
+{question:"3 + 7؟",answers:["9","10","11"],correct:1},
+{question:"لغة مصر الرسمية؟",answers:["الإنجليزية","العربية","الفرنسية"],correct:1},
+{question:"عدد فصول السنة؟",answers:["3","4","5"],correct:1},
+{question:"15 - 5؟",answers:["5","10","15"],correct:1},
+{question:"أكبر قارة؟",answers:["أفريقيا","آسيا","أوروبا"],correct:1},
+{question:"9 + 1؟",answers:["8","9","10"],correct:2},
+{question:"عاصمة فرنسا؟",answers:["روما","مدريد","باريس"],correct:2},
+{question:"6 × 2؟",answers:["10","12","14"],correct:1},
+{question:"20 ÷ 4؟",answers:["4","5","6"],correct:1},
+{question:"أكبر محيط؟",answers:["الأطلسي","الهندي","الهادي"],correct:2},
+{question:"7 × 3؟",answers:["18","21","24"],correct:1}
+];
+
+let current=0, score=0, timer, timeLeft=600, currentStudentID="", skippedQuestions=[];
+if(!localStorage.getItem("studentsData")) localStorage.setItem("studentsData",JSON.stringify({}));
+
+function shuffle(array){for(let i=array.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}}
+
+function startTimer(){
+    timer=setInterval(()=>{
+        let minutes=Math.floor(timeLeft/60);
+        let seconds=timeLeft%60;
+        document.getElementById("timer").innerText="الوقت المتبقي: "+minutes+":"+(seconds<10?"0"+seconds:seconds);
+        timeLeft--;
+        if(timeLeft<0){clearInterval(timer);finishExam();}
+    },1000);
+}
+
+function nextQuestion(){
+    if(current < questions.length){
+        loadQuestion();
+    } else if(skippedQuestions.length > 0){
+        questions = skippedQuestions;
+        skippedQuestions = [];
+        current = 0;
+        shuffle(questions);
+        loadQuestion();
+    } else {
+        finishExam();
+    }
+}
+
+function loadQuestion(){
+    document.getElementById("counter").innerText="السؤال "+(current+1)+" من "+questions.length;
+    document.getElementById("question").innerText=questions[current].question;
+    
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questions[current].answers.forEach((ans,index)=>{
+        let btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.onclick = function(){
+            if(index===questions[current].correct){score++;}
+            current++;
+            nextQuestion();
+        };
+        answersDiv.appendChild(btn);
+    });
+
+    // زر تخطي
+    let skipBtn = document.createElement("button");
+    skipBtn.innerText = "تخطي السؤال";
+    skipBtn.style.background="#ff8800";
+    skipBtn.onclick=function(){
+        skippedQuestions.push(questions[current]);
+        current++;
+        nextQuestion();
+    };
+    answersDiv.appendChild(skipBtn);
+}
+
+// ======== تسجيل دخول الطالب ========
+function studentLogin(){
+    let id=document.getElementById("studentID").value.trim();
+    let name=document.getElementById("studentName").value.trim();
+    let grade=document.getElementById("studentClass").value;
+    let section=document.getElementById("studentSection").value;
+    let pass=document.getElementById("studentPass").value.trim();
+
+    if(id.length!==14 || isNaN(id)){
+        document.getElementById("loginMsg").innerText="الرقم القومي غير صحيح! يجب أن يكون 14 رقم.";
+        return;
+    }
+    if(name==="" || grade==="" || section=="" || pass===""){
+        document.getElementById("loginMsg").innerText="الرجاء ملء جميع الحقول.";
+        return;
+    }
+
+    let correctPass = id.substring(0,5);
+    if(pass!==correctPass){
+        document.getElementById("loginMsg").innerText="كلمة السر غير صحيحة! تحقق من أول 5 أرقام من الرقم القومي.";
+        return;
+    }
+
+    let studentsData=JSON.parse(localStorage.getItem("studentsData"));
+    if(studentsData[id] && studentsData[id].score>0){
+        document.getElementById("loginMsg").innerText="لقد أنهيت الاختبار مسبقًا. انتظر موافقة المعلم لإعادة الاختبار.";
+        return;
+    }
+
+    currentStudentID=id;
+    studentsData[id]={pass:pass, score:0, allowRetry:true, name:name, grade:grade, section:section};
+    localStorage.setItem("studentsData",JSON.stringify(studentsData));
+
+    document.getElementById("loginDiv").classList.add("hidden");
+    document.getElementById("examDiv").classList.remove("hidden");
+    document.getElementById("studentInfo").innerText=`الطالب: ${name} | الصف: ${grade} | الفصل: ${section}`;
+    document.getElementById("studentInfo").classList.remove("hidden");
+
+    shuffle(questions);
+    startTimer();
+    loadQuestion();
+
+    alert("كلمة السر لهذه المحاولة: " + correctPass);
+}
+
+// ======== نهاية الاختبار مع زر خروج ========
+function finishExam(){
+    clearInterval(timer);
+    document.getElementById("question").innerText="تم إنهاء الاختبار";
+    document.getElementById("answers").innerHTML="";
+    document.getElementById("counter").innerText="";
+    document.getElementById("timer").innerText="";
+    document.getElementById("result").innerText="درجتك: "+score+" من "+questions.length;
+
+    let studentsData=JSON.parse(localStorage.getItem("studentsData"));
+    studentsData[currentStudentID].score=score;
+    studentsData[currentStudentID].allowRetry=false;
+    localStorage.setItem("studentsData",JSON.stringify(studentsData));
+
+    if(score>=questions.length/2){
+        document.getElementById("result").innerHTML+=
+        `<div class="certificate">
+            <h2>شهادة نجاح</h2>
+            <p>مبروك لقد اجتزت الاختبار بنجاح 🎉</p>
+            <p>درجتك: ${score} من ${questions.length}</p>
+        </div>`;
+    }
+
+    let exitBtn=document.createElement("button");
+    exitBtn.innerText="خروج";
+    exitBtn.onclick=function(){location.reload();};
+    document.getElementById("result").appendChild(exitBtn);
+}
+
+// ======== لوحة تحكم المعلم بكلمة مرور morrier26 ========
+function teacherLogin(){
+    let pass=document.getElementById("teacherPass").value.trim();
+    if(pass==="morrier26"){
+        document.getElementById("teacherPanel").classList.remove("hidden");
+        updateTeacherTable();
+    }else{
+        alert("كلمة المرور غير صحيحة!");
+    }
+}
+
+function updateTeacherTable(){
+    let table=document.getElementById("studentsTable");
+    let studentsData=JSON.parse(localStorage.getItem("studentsData")||"{}");
+    let studentsCount=0,totalScore=0;
+    table.innerHTML='<tr><th>الرقم القومي</th><th>الاسم</th><th>الصف</th><th>الفصل</th><th>الدرجة</th><th>مسموح بالإعادة</th><th>كلمة مرور جديدة</th></tr>';
+    for(let id in studentsData){
+        let s=studentsData[id];
+        let allowText=s.allowRetry?"نعم":"لا";
+        let newPassBtn=document.createElement("button");
+        newPassBtn.innerText="توليد كلمة مرور";
+        newPassBtn.onclick=(function(studentID){return function(){
+            let newPass=Math.random().toString(36).slice(-6);
+            studentsData[studentID].allowRetry=true;
+            studentsData[studentID].pass=newPass;
+            localStorage.setItem("studentsData",JSON.stringify(studentsData));
+            alert("كلمة المرور الجديدة للطالب "+studentID+" هي: "+newPass);
+            updateTeacherTable();
+        };})(id);
+        let tr=document.createElement("tr");
+        tr.innerHTML="<td>"+id+"</td><td>"+(s.name||"")+"</td><td>"+(s.grade||"")+"</td><td>"+(s.section||"")+"</td><td>"+(s.score||0)+"</td><td>"+allowText+"</td>";
+        let td=document.createElement("td"); td.appendChild(newPassBtn); tr.appendChild(td); table.appendChild(tr);
+        studentsCount++; totalScore += s.score||0;
+    }
+    document.getElementById("studentsCount").innerText=studentsCount;
+    document.getElementById("avgScore").innerText=(studentsCount>0?(totalScore/studentsCount).toFixed(1):0);
+}
+</script>
+</body>
+</html>
